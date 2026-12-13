@@ -1,0 +1,15 @@
+# Patch layer that inserts the widget into a DSH Web profile.
+#
+#   dsh web --patch <absolute path to this file>
+#
+# A row `name` is the plugin package specifier. For `--patch` to resolve it, the
+# package must already be installed in the profile the command composes
+# (Plugin Manager > Add plugin, or `plugin_manager install_bundle` first); this
+# file only adds the row for a profile that needs it explicitly.
+#
+# The same row lands in the profile automatically from `cordis.patch.yml` when
+# the bundle itself is installed, so a Plugin Manager install needs no patch
+# argument at all.
+- insert:
+    - id: calendar-widget
+      name: 'dsh-calendar-widget'

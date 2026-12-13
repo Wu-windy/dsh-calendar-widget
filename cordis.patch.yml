@@ -1,0 +1,6 @@
+# Bundle patch: `plugin_manager install_bundle`, or Plugins > Add plugin, inserts
+# this row into the Web profile by itself. The row id is what Settings > Plugins
+# shows and what a profile patch must target to override the row.
+- insert:
+    - id: calendar-widget
+      name: 'dsh-calendar-widget'

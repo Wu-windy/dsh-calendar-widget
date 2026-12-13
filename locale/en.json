@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Calendar widget",
+    "description": "A resident calendar in the Session header, next to the header utilities: today's or the nearest important event with its time, a count badge, and a seven-day popover for adding, completing, and deleting events. Events are stored as one JSON document in this browser's localStorage (dsh-calendar-widget:items:v1) and sync across tabs of the same origin; they are not written to the Session log or shared with other browsers."
+  }
+}

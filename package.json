@@ -1,0 +1,70 @@
+{
+  "name": "dsh-calendar-widget",
+  "version": "1.0.0",
+  "description": "Resident calendar widget in the Session header: today's next important event, a seven-day agenda, and quick add, complete, and delete actions.",
+  "author": "Wu_windy",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Wu-windy/dsh-calendar-widget.git"
+  },
+  "homepage": "https://github.com/Wu-windy/dsh-calendar-widget#readme",
+  "bugs": {
+    "url": "https://github.com/Wu-windy/dsh-calendar-widget/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "calendar",
+    "widget",
+    "productivity"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "cordis.yml",
+    "locale/*.json",
+    "icon.svg",
+    "LICENSE",
+    "CHANGELOG.md",
+    "README.md",
+    "src",
+    "tsconfig.host.json",
+    "tsconfig.client.json",
+    "scripts"
+  ],
+  "icon": "./icon.svg",
+  "scripts": {
+    "build:host": "tsc -p tsconfig.host.json",
+    "build:client": "tsc -p tsconfig.client.json",
+    "build": "tsc -p tsconfig.host.json && tsc -p tsconfig.client.json && node scripts/emit.mjs",
+    "test": "node test/model.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}
